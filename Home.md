@@ -1,5 +1,5 @@
-# **Documentation (for ezr V1.18.1)**
-***ezr V1.18.1 is part of ezr m18, i.e. the 18th semi-major release of ezr***
+# **Documentation (for ezr V1.18.4.0)**
+***ezr V1.18.4.0 is part of ezr m18, i.e. the 18th semi-major release of ezr***
 
 ## Running code
 - **FROM THE COMMAND-LINE**
@@ -64,7 +64,11 @@ SHOW(n%7.4325) @ Modulo, which returns the remainder of a division (i.e. remaind
 
 - **STRING (Text)**
 ```
+@ Strings can be defined with either ' or "
 ITEM s: 's'
+SHOW(s)
+
+ITEM s: "s"
 SHOW(s)
 
 @ STRINGs can be concatenated
@@ -496,7 +500,7 @@ SHOW([1, 2, 3, 4] / 2)
     @     'RUN-FILE' @ For errors while running a script
 
 ## Built-ins
-### Variables
+### Main variables
     @ NOTHING
     @ A representation of 'nothing'
     SHOW(NOTHING)
@@ -516,6 +520,113 @@ SHOW([1, 2, 3, 4] / 2)
     @ NOT_A_NUMBER
     @ A representation of 'NaN' or 'Not a Number'
     SHOW(NOT_A_NUMBER)
+
+    @ EZR_VERSION
+    @ Version of ezr running the code (as a STRING)
+    SHOW(EZR_VERSION)
+
+### Main functions
+    @ SHOW(out)
+    @     - out: Any type
+    @     - Displays 'out' to the console 
+    @     - Variations: SHOW_ERROR (raises RUNTIME error (TRY statement tag 'CUSTOM') with message 'out')
+    SHOW('Hello, World!')
+    SHOW(1.45)
+    SHOW(SHOW)
+    SHOW([1.4, 1, SHOW, 'Hello!'])
+    @ SHOW_ERROR('This is a custom error!') @ This is commented as it would stop the below code from executing
+
+    @ GET(out)
+    @     - out: Any type
+    @     - Displays 'out' to the console and waits for users' input
+    @     - Variations: GET_INT (returns INT value), GET_FLOAT (returns FLOAT value)
+    SHOW(GET('Enter text: '))
+    SHOW(GET_INT('Enter a number: '))
+    SHOW(GET_FLOAT('Enter a float number: '))
+
+    GET('Press enter to clear the screen: ') @ Ignore this
+
+    @ CLEAR_SCREEN()
+    @     - Clears console screen
+    CLEAR_SCREEN()
+
+    @ TYPE_OF(value)
+    @     - value: Any type
+    @     - Returns a STRING, which signifies the variable type of 'value'
+    SHOW(TYPE_OF('s'))
+    SHOW(TYPE_OF(1))
+    SHOW(TYPE_OF(1.54))
+    SHOW(TYPE_OF(SHOW))
+    SHOW(TYPE_OF([1, 2]))
+    SHOW(TYPE_OF(TRUE))
+    SHOW(TYPE_OF(NOTHING))
+
+    @ CONVERT(value, type)
+    @     - value: Any type
+    @     - type: STRING
+    @     - Converts 'value' to type signified by 'type' and returns the new valu
+    SHOW(CONVERT('1', 'INT'))
+    SHOW(CONVERT(2.432, 'STRING'))
+    SHOW(CONVERT([1, 2, 3], 'STRING'))
+    SHOW(CONVERT(243, 'BOOLEAN'))
+    SHOW(CONVERT(SHOW, 'STRING'))
+
+    @ EXTEND(list, value)
+    @     - list: LIST
+    @     - value: Any type
+    @     - Extends 'list' with 'value'
+    ITEM l: [1,2]
+    EXTEND(l, 6)
+    SHOW(l)
+    EXTEND(l, [3,4])
+    SHOW(l)
+
+    @ REMOVE(list, index)
+    @     - list: LIST
+    @     - index: INT
+    @     - Removes item from 'list' at 'index'
+    ITEM l: [1,2,6]
+    REMOVE(l, 2)
+    SHOW(l)
+
+    @ INSERT(list, index, value)
+    @     - list: LIST
+    @     - index: INT
+    @     - value: Any type
+    @     - Inserts 'value' to 'list' at 'index'
+    ITEM l: [1,2]
+    INSERT(l, 1, 1.5)
+    SHOW(l)
+    INSERT(l, 1, [3,4])
+    SHOW(l)
+
+    @ LEN(value)
+    @     - value: LIST or STRING
+    @     - Returns an INT, which is the length of 'value'
+    SHOW(LEN([1,2]))
+    SHOW(LEN('Hello!'))
+
+    @ SPLIT(value, separator)
+    @     - value: STRING
+    @     - separator: STRING
+    @     - Splits 'value' by 'separator' and returns the LIST
+    SHOW(SPLIT('a a a', ' '))
+
+    @ JOIN(list, separator)
+    @     - list: LIST
+    @     - separator: STRING
+    @     - Joins all values in 'list' with separator 'separator' and returns the STRING
+    SHOW(JOIN(['a', 'a', 'a'], ' '))
+
+    @ REPLACE(value, arg_a, arg_b)
+    @     - value: STRING|LIST
+    @     - arg_a: STRING|INT
+    @     - arg_b: STRING|Any type
+    @     - STRING REPLACE: Replaces all instances of 'arg_a' with 'arg_b' in 'value' and returns the STRING
+    @     - LIST REPLACE: Replaces item at index 'arg_a' in list 'value' with new item 'arg_b' and returns the new LIST
+    SHOW(REPLACE('hello hello', 'ell', 'ipp')) @ STRING replace
+    SHOW(REPLACE([1, 'Hello!', 3, 4, 5], 1, 2)) @ LIST replace
+    SHOW(REPLACE([1, 2, 3, 4, 5], 1, 'Hello!')) @ LIST replace
 
 ### Math
     @ MATH_PI
@@ -610,104 +721,15 @@ SHOW([1, 2, 3, 4] / 2)
     @     - Runs file at 'filepath'
     @ RUN('path/to/source/file') @ UNCOMMENT
 
-### Other
-    @ SHOW(out)
-    @     - out: Any type
-    @     - Displays 'out' to the console 
-    @     - Variations: SHOW_ERROR (raises RUNTIME error (TRY statement tag 'CUSTOM') with message 'out')
-    SHOW('Hello, World!')
-    SHOW(1.45)
-    SHOW(SHOW)
-    SHOW([1.4, 1, SHOW, 'Hello!'])
-    @ SHOW_ERROR('This is a custom error!') @ This is commented as it would stop the below code from executing
+### Time
+    @ GET_TIME(mode)
+    @     - mode: STRING
+    @     - Returns GMTime according to 'mode'
+    SHOW(GET_TIME('SECONDS')) @ Time in seconds since the Epoch (output is a number)
+    SHOW(GET_TIME('READABLE')) @ Time in a readable STRING form ('HOUR:MINUTE:SECOND')
 
-    @ GET(out)
-    @     - out: Any type
-    @     - Displays 'out' to the console and waits for users' input
-    @     - Variations: GET_INT (returns INT value), GET_FLOAT (returns FLOAT value)
-    SHOW(GET('Enter text: '))
-    SHOW(GET_INT('Enter a number: '))
-    SHOW(GET_FLOAT('Enter a float number: '))
-
-    GET('Press enter to clear the screen: ') @ Ignore this
-
-    @ CLEAR_SCREEN()
-    @     - Clears console screen
-    CLEAR_SCREEN()
-
-    @ TYPE_OF(value)
-    @     - value: Any type
-    @     - Returns a STRING, which signifies the variable type of 'value'
-    SHOW(TYPE_OF('s'))
-    SHOW(TYPE_OF(1))
-    SHOW(TYPE_OF(1.54))
-    SHOW(TYPE_OF(SHOW))
-    SHOW(TYPE_OF([1, 2]))
-    SHOW(TYPE_OF(TRUE))
-    SHOW(TYPE_OF(NOTHING))
-
-    @ CONVERT(value, type)
-    @     - value: Any type
-    @     - type: STRING
-    @     - Converts 'value' to type signified by 'type' and returns the new valu
-    SHOW(CONVERT('1', 'INT'))
-    SHOW(CONVERT(2.432, 'STRING'))
-    SHOW(CONVERT([1, 2, 3], 'STRING'))
-    SHOW(CONVERT(243, 'BOOLEAN'))
-    SHOW(CONVERT(SHOW, 'STRING'))
-
-    @ EXTEND(list, value)
-    @     - list: LIST
-    @     - value: Any type
-    @     - Extends 'list' with 'value'
-    ITEM l: [1,2]
-    EXTEND(l, 6)
-    SHOW(l)
-    EXTEND(l, [3,4])
-    SHOW(l)
-
-    @ REMOVE(list, index)
-    @     - list: LIST
-    @     - index: INT
-    @     - Removes item from 'list' at 'index'
-    ITEM l: [1,2,6]
-    REMOVE(l, 2)
-    SHOW(l)
-
-    @ INSERT(list, index, value)
-    @     - list: LIST
-    @     - index: INT
-    @     - value: Any type
-    @     - Inserts 'value' to 'list' at 'index'
-    ITEM l: [1,2]
-    INSERT(l, 1, 1.5)
-    SHOW(l)
-    INSERT(l, 1, [3,4])
-    SHOW(l)
-
-    @ LEN(value)
-    @     - value: LIST or STRING
-    @     - Returns an INT, which is the length of 'value'
-    SHOW(LEN([1,2]))
-    SHOW(LEN('Hello!'))
-
-    @ SPLIT(value, separator)
-    @     - value: STRING
-    @     - separator: STRING
-    @     - Splits 'value' by 'separator' and returns the LIST
-    SHOW(SPLIT('a a a', ' '))
-
-    @ JOIN(list, separator)
-    @     - list: LIST
-    @     - separator: STRING
-    @     - Joins all values in 'list' with separator 'separator' and returns the STRING
-    SHOW(JOIN(['a', 'a', 'a'], ' '))
-
-    @ REPLACE(value, substring, new_substring)
-    @     - value: STRING
-    @     - substring: STRING
-    @     - new_substring: STRING
-    @     - Replaces all instances 'substring' with 'new_substring' in 'value' and returns the STRING
-    SHOW(REPLACE('hello hello', 'ell', 'ipp'))
+    @ GET_DATE()
+    @     - Returns date as a STRING ('DAY:MONTH:YEAR')
+    SHOW(GET_DATE())
 
 **Make sure you try out, modify and test all snippets of the code for yourself!**
