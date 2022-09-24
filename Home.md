@@ -616,7 +616,7 @@ TRY DO 1/0 ERROR 'MATH' AS i DO SHOW('ERROR: ' + i)
 
 ## Built-ins
 ### Main variables
-**NOT_A_NUMBER and INFINITY have been moved into the built-in [*MATH library*](https://github.com/Uralstech/ezrlang/wiki/)**
+**NOT_A_NUMBER and INFINITY have been moved into the built-in [*MATH library*](https://github.com/Uralstech/ezrlang/wiki/MATH-Library)**
 ```
 @ NOTHING
 @ A representation of 'nothing'
