@@ -1,4 +1,4 @@
-# **Wiki**
+# **ezr wiki**
 ### [**Home**](https://github.com/Uralstech/ezrlang/wiki)
 ### **Libraries**
 * [**File IO**](https://github.com/Uralstech/ezrlang/wiki/IO-Library)
