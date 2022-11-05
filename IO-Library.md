@@ -1,54 +1,55 @@
-# Built-in IO library (for ezr V1.24.0.3.0)
-## READ(filepath: STRING, mode: STRING)
+# Built-in io library (for v2m0)
+
+## read(filepath: string, mode: string)
 **Reads file at 'filepath' and returns data in mode 'mode'**
 ```
-INCLUDE 'IO.py'
+include 'io.py'
 
-@ Returns all data in file as STRING (\n = newline, \t = tab-space)
-ITEM f_READ: IO.READ('path/to/file', 'READ')
-SHOW(f_READ)
+@ Returns all data in file as string (\n = newline, \t = tab-space)
+item f_read: io.read('path/to/file', 'READ')
+show(f_read)
 
-@ Returns first line of file as STRING
-ITEM f_READ_LINE: IO.READ('path/to/file', 'READ_LINE')
-SHOW(f_READ_LINE)
+@ Returns first line of file as string
+item f_read_line: io.read('path/to/file', 'READ_LINE')
+show(f_read_line)
 
-@ Returns all lines of file as LIST
-ITEM f_READ_LINES: IO.READ('path/to/file', 'READ_LINES')
-SHOW(f_READ_LINES)
+@ Returns all lines of file as list
+item f_read_lines: io.read('path/to/file', 'READ_LINES')
+show(f_read_lines)
 ```
 
-## WRITE(filepath: STRING, mode: STRING, data: Any type)
+## write(filepath: string, mode: string, data: any type)
 **Writes data 'data' to file at 'filepath' in mode 'mode'**
 ```
-INCLUDE 'IO.py'
+include 'io.py'
 
 @ Appends data to file
-IO.WRITE('path/to/file', 'EXTEND', 'test\ndata')
+io.write('path/to/file', 'EXTEND', 'test\ndata')
 
 @ Overwrites all existing data in file
-IO.WRITE('path/to/file', 'OVERWRITE', 'test\ndata')
+io.write('path/to/file', 'OVERWRITE', 'test\ndata')
 ```
 
-## DELETE(filepath: STRING)
+## delete(filepath: string)
 **Deletes file at 'filepath'**
 ```
-INCLUDE 'IO.py'
+include 'io.py'
 
-IO.DELETE('path/to/file')
+io.delete('path/to/file')
 ```
 
-## CREATE_DIR(dirpath: STRING)
+## makeDir(dirpath: string)
 **Creates directory at 'dirpath'**
 ```
-INCLUDE 'IO.py'
+include 'io.py'
 
-IO.CREATE_DIR('path/to/dir/dir-name')
+io.makeDir('path/to/dir/dir-name')
 ```
 
-## DELETE_DIR(dirpath: STRING)
+## removeDir(dirpath: string)
 **Deletes directory at 'dirpath'**
 ```
-INCLUDE 'IO.py'
+include 'io.py'
 
-IO.DELETE_DIR('path/to/dir/dir-name')
+io.removeDir('path/to/dir/dir-name')
 ```
