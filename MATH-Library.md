@@ -1,150 +1,150 @@
-# Built-in MATH library (for ezr V1.24.0.3.0)
+# Built-in math library (for v2m0)
 
-## PI: FLOAT
+## pi: number
 **The mathematical constant π = 3.141592, to available precision**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.PI)
+show(math.pi)
 ```
 
-## TAU: FLOAT
+## tau: number
 **The mathematical constant τ = 6.283185, to available precision**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.TAU)
+show(math.tau)
 ```
 
-## E: FLOAT
+## e: number
 **The mathematical constant e = 2.718281, to available precision**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.E)
+show(math.e)
 ```
 
-## INF: FLOAT
+## inf: number
 **A floating-point positive infinity**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.INF)
+show(math.inf)
 ```
 
-## NAN: FLOAT
+## nan: number
 **A floating-point 'not a number' (NaN) value**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.NAN)
+show(math.nan)
 ```
 
-## CEIL(value: INT|FLOAT)
-**Returns the ceiling of 'value', the smallest integer greater than or equal to 'value'**
+## ceil(value: number)
+**Returns the ceiling of 'value', the smallest 'integer' number greater than or equal to 'value'**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.CEIL(1.25))
-SHOW(MATH.CEIL(1.5))
-SHOW(MATH.CEIL(1.75))
-```
-
-## FLOOR(value: INT|FLOAT)
-**Returns the floor of 'value', the largest integer less than or equal to 'value'**
-```
-INCLUDE 'MATH.py'
-
-SHOW(MATH.FLOOR(1.25))
-SHOW(MATH.FLOOR(1.5))
-SHOW(MATH.FLOOR(1.75))
+show(math.ceil(1.25))
+show(math.ceil(1.5))
+show(math.ceil(1.75))
 ```
 
-## EXP(value: INT|FLOAT)
-**Returns E raised to the power 'value', where E = 2.718281**
+## floor(value: number)
+**Returns the floor of 'value', the largest 'integer' number less than or equal to 'value'**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.EXP(5))
+show(math.floor(1.25))
+show(math.floor(1.5))
+show(math.floor(1.75))
 ```
 
-## LOG(value: INT|FLOAT, base: INT|FLOAT)
+## exp(value: number)
+**Returns e raised to the power 'value', where e = 2.718281**
+```
+include 'math.py'
+
+show(math.exp(5))
+```
+
+## log(value: number, base: number)
 **Returns the logarithm of 'value' to the given base 'base'**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.LOG(2, 10))
+show(math.log(2, 10))
 ```
 
-## POW(value_a: INT|FLOAT, value_b: INT|FLOAT)
+## pow(value_a: number, value_b: number)
 **Returns 'value_a' raised to the power 'value_b'**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.POW(3, 3))
+show(math.pow(3, 3))
 ```
 
-## SQRT(value: INT|FLOAT)
+## sqrt(value: number)
 **Returns the square root of 'value'**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.SQRT(25))
+show(math.sqrt(25))
 ```
 
-## SIN(value: INT|FLOAT)
+## sin(value: number)
 **Returns the sine of 'value' radians**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.SIN(MATH.RADIANS(45)))
+show(math.sin(math.radians(45)))
 ```
 
-## COS(value: INT|FLOAT)
+## cos(value: number)
 **Returns the cosine of 'value' radians**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.COS(MATH.RADIANS(45)))
+show(math.cos(math.radians(45)))
 ```
 
-## TAN(value: INT|FLOAT)
+## tan(value: number)
 **Returns the tangent of 'value' radians**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.TAN(MATH.RADIANS(45)))
+show(math.tan(math.radians(45)))
 ```
 
-## DEGREES(value: INT|FLOAT)
+## degrees(value: number)
 **Convert angle 'value' from radians to degrees and returns it**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.DEGREES(1.57079633))
+show(math.degrees(1.57079633))
 ```
 
-## RADIANS(value: INT|FLOAT)
+## radians(value: number)
 **Convert angle 'value' from degrees to radians and returns it**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.RADIANS(90))
+show(math.radians(90))
 ```
-## IS_INF(value: INT|FLOAT)
-**Returns TRUE if 'value' is a positive or negative infinity, and FALSE otherwise**
+## isInf(value: number)
+**Returns true if 'value' is a positive or negative infinity, and false otherwise**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.IS_INF(MATH.INF))
-SHOW(MATH.IS_INF(1))
+show(math.isInf(math.inf))
+show(math.isInf(1))
 ```
 
-## IS_NAN(value: INT|FLOAT)
-**Returns TRUE if 'value' is a NaN (not a number), and FALSE otherwise**
+## isNan(value: number)
+**Returns true if 'value' is a NaN (not a number), and false otherwise**
 ```
-INCLUDE 'MATH.py'
+include 'math.py'
 
-SHOW(MATH.IS_NAN(MATH.NAN))
-SHOW(MATH.IS_NAN(1))
+show(math.isNan(math.nan))
+show(math.isNan(1))
 ```
