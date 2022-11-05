@@ -1,752 +1,675 @@
-# **Documentation (for ezr V1.24.0.3.0) - OUTDATED**
+# **ezr Wiki (for v2m0)**
+**NOTE: This page hasn't been completed**
 
 ## Running code
-- **FROM THE COMMAND-LINE**
-    - Open ezrShell
-    - Write the code (The ';' symbol signifies a new line)
+- **From the command-line**
+    - Open ezrshell
+    - Write the code
     - Press the 'enter' key
 
-- **FROM A FILE**
-    - **Option A**
-        - Open/Create a file (the official extension for ezr is '.ezr')
+- **From a file**
+    - **Option a**
+        - Open/create a file with the extension '.ezr'
         - Write the code
-        - Open ezrShell
-        - Type in ```RUN('path/to/source/file')``` (The run function is explained better in the **Built-ins** section)
+        - Open ezrshell
+        - Type in ```run('path/to/source/file')``` (the run function is explained better in the **builtins** section)
 
-    - **Option B**
-        - Open/Create a file
+    - **Option b**
+        - Open/create a file
         - Write the code
-        - Open the file with ezrShell.exe (Windows)
+        - Open the file with ezrshell.exe (windows)
             - Right-click the file
-            - Click on 'Open with'
-            - Click on 'Choose another app'
-            - Click on 'More apps'
-            - Click on ezrShell.exe
-            - IF YOU DON'T SEE ezrShell AS AN OPTION:
-                - Click on 'Look for another app on this PC'
-                - Browse to where-ever you installed ezrShell
-                - Click on ezrShell.exe
-                - Click on 'Open'
+            - Click on 'open with'
+            - Click on 'choose another app'
+            - Click on 'more apps'
+            - Click on ezrshell.exe
+            - If you don't see ezrshell as an option:
+                - Click on 'look for another app on this pc'
+                - Browse to where-ever you installed ezrshell
+                - Click on 'ezrshell.exe'
+                - Click on 'open'
+
+## Comments
+```
+@ Anything after the '@' symbol is a comment
+```
+
+## Variable definition
+```
+@ Variables are defined with the 'item' keyword
+item i: 'hello!'
+show(i)
+
+@ The 'global' keyword can be used to 'globalize' the variable
+item test: 1
+show(test)
+
+function test_func do
+    global item test: 2
+end
+
+test_func()
+show(test)
+
+function test_func_2 do
+    item test: 3 @ This would just create a local variable 'test' with the value 3
+end
+
+test_func_2()
+show(test) @ 'test' will still be 2
+```
 
 ## Variable types
-- **INT (Numbers)**
+- **Number (Integer/Float values)**
 ```
-@ NOTE: The '@' symbol signifies a 'comment' (i.e. Text in a script which ezr won't recognize as code)
+item n: 100
+show(n)
 
-ITEM n: 100
-SHOW(n)
-
-SHOW(n+3) @ Addition
-SHOW(n-2) @ Subtraction
-SHOW(n*3) @ Multiplication
-SHOW(n/2) @ Division, which returns a FLOAT
-SHOW(n^3) @ Power
-SHOW(n%2) @ Modulo, which returns the remainder of a division (i.e. remainder of 100/2) Also returns a FLOAT
-
-@ INTs can do all math operations with other INTs or FLOATs
+show(n+3.2) @ Addition
+show(n-2) @ Subtraction
+show(n*3.5) @ Multiplication
+show(n/2) @ Division
+show(n^3.342) @ Power
+show(n%2.45) @ Modulo
 ```
 
-- **FLOAT (Decimal-point numbers)**
-```
-ITEM n: 3.53
-SHOW(n)
-    
-SHOW(n+2.34) @ Addition
-SHOW(n-5.21) @ Subtraction
-SHOW(n*23.342) @ Multiplication
-SHOW(n/5.13) @ Division, which returns a FLOAT
-SHOW(n^6.21) @ Power
-SHOW(n%7.4325) @ Modulo, which returns the remainder of a division (i.e. remainder of 100/2) Also returns a FLOAT
-
-@ FLOATs can do all math operations with other INTs or FLOATs
-```
-
-- **STRING (Text)**
+- **String (Text)**
 ```
 @ Strings can be defined with either ' or "
-ITEM s: 's'
-SHOW(s)
+item s: 's'
+show(s)
 
-ITEM s: "s"
-SHOW(s)
+item s: "s"
+show(s)
 
-@ STRINGs can be concatenated
-SHOW(s + 'a')
+@ Strings can be concatenated
+show(s + 'a')
 
-@ STRINGs can multiplied with INTs
-SHOW(s * 4)
+@ Strings can multiplied with numbers
+show(s * 4)
 
-@ STRINGs can be divided with INTs
-SHOW((s * 4) / 2) @ s*4 = 'ssss'
+@ Strings can be divided with numbers
+show((s * 4) / 2) @ 's*4' = 'ssss'
 
-@ Here '<=' returns the character at index INT 1 in the STRING
-SHOW('Hello!' <= 1)
+@ Here '<=' returns the character at index 1 in the string
+show('hello!' <= 1)
 
-@ The '\' symbol 'escapes' or 'creates' special symbols
-SHOW('This will print \' ') @ Here '\' escapes ', which usually signifies the end of a string
+@ The '\' symbol 'escapes' special symbols
+show('this will print \' ') @ here '\' escapes ', which usually signifies the end of a string
 
-SHOW('NEW \n LINE') @ Here '\n' signifies a new-line
-SHOW('TAB \t SPACE') @ Here '\t' signifies a tab-space
-SHOW('BACKSLASH \\ ') @ Here '\' escapes itself
+show('new \n line') @ Here '\n' signifies a new-line
+show('tab \t space') @ Here '\t' signifies a tab-space
+show('backslash \\ ') @ Here '\' escapes itself
 ```
 
-- **FUNCTION (Callable snippets of code)**
+- **Function (Callable snippets of code)**
 ```
-FUNCTION add WITH a, b DO a + b
+function add with a, b do a + b
     
-@ FUNCTIONs can be called with [name]\([args])
-SHOW(add(3, 4))
+@ Functions can be called with [name]([args])
+show(add(3, 4))
 
-@ FUNCTIONs can have any number of [args]
-FUNCTION add_more WITH a, b, c, d, e, f DO a + b + c + d + e + f
-SHOW(add_more(3, 5, 2, 7, 3, 6))
+@ Functions can have any number of args
+function add_more with a, b, c, d, e, f do a + b + c + d + e + f
+show(add_more(3, 5, 2, 7, 3, 6))
 
-@ FUNCTIONs can have no [args]
-FUNCTION return_1 DO 1
-SHOW(return_1())
+@ Functions can have no args
+function return_1 do 1
+show(return_1())
 
-@ FUNCTIONs can be anonymous
-ITEM anonymous_add: FUNCTION WITH a, b DO a + b
-SHOW(anonymous_add(3, 6))
+@ Functions can be anonymous
+item anonymous_add: function with a, b do a + b
+show(anonymous_add(3, 6))
 
-ITEM anonymous_return_1: FUNCTION DO 1
-SHOW(anonymous_return_1())
+item anonymous_return_1: function do 1
+show(anonymous_return_1())
 
-@ FUNCTIONs can be mult-line
-FUNCTION multi_line_add WITH a, b DO
-    ITEM out: a + b
+@ Functions can be mult-line
+function multi_line_add with a, b do
+    item out: a + b
 
-    SHOW(CONVERT(a, 'STRING') + ' + ' + CONVERT(b, 'STRING') + ' is ' + CONVERT(out, 'STRING'))
-    ITEM ans: GET('Is that correct? y/n ') @ More about built-in functions (CONVERT, SHOW, GET, etc) later
+    show(convert(a, 'String') + ' + ' + convert(b, 'String') + ' is ' + convert(out, 'String'))
+    item ans: get('is that correct? y/n ')
 
-    IF ans = 'y' DO @ More about 'IF' statements later
-        SHOW('Exiting program...')
-        RETURN out
-        @ 'RETURN' exits the function and returns the item 'out'
-    ELSE IF ans = 'n' DO
-        ITEM correct_answer: GET('Please enter the correct answer: ')
-        SHOW('Noted. Exiting program...')
-        RETURN correct_answer
-    ELSE DO
-        SHOW('ERROR: INVALID INPUT')
-    END
+    if ans = 'y' do
+        show('exiting program...')
+        return out
+        @ 'return' exits the function and returns the item 'out'
+    else if ans = 'n' do
+        item correct_answer: get('please enter the correct answer: ')
+        show('noted. exiting program...')
+        return correct_answer
+    else do
+        show('error: invalid input')
+    end
 
-    RETURN @ Here it's returning 'NOTHING'
-    SHOW('This won\'t print!') @ This won't print as the function will exit before this can be run
+    return @ Here it's returning 'nothing'
+    show('this won\'t print!') @ This won't print as the function will exit before this can be run
 
-    @ Note the 'END' keyword
-END
+    @ Note the 'end' keyword
+end
 
-SHOW(multi_line_add(4, 3))
+show(multi_line_add(4, 3))
 
 @ Multi-line functions can also be anonymous
-ITEM anonymous_multi_line_ask_name: FUNCTION WITH name DO
-    IF name DO
-        SHOW('Hello, ' + CONVERT(name, 'STRING') + '!')
-    ELSE DO
-        ITEM name: GET('Hello! What\'s your name? ')
-        SHOW('Hello, ' + CONVERT(name, 'STRING') + '!')
-        RETURN name
-    END
+item anonymous_multi_line_ask_name: function with name do
+    if name do
+        show('hello, ' + convert(name, 'String') + '!')
+    else do
+        item name: get('hello! what\'s your name? ')
+        show('hello, ' + convert(name, 'String') + '!')
+        return name
+    end
 
-    @ A function doesn't HAVE to return anything
-END
+    @ A function doesn't have to return anything
+end
 
 anonymous_multi_line_ask_name('defname')
-SHOW(anonymous_multi_line_ask_name(NOTHING))
+show(anonymous_multi_line_ask_name(nothing))
 
-@ A multi line function doesn't NEED to have arguments either
-FUNCTION do_something DO @ This can also be anonymous
-    ITEM stop: FALSE @ More about 'FALSE' later
-    WHILE INVERT stop DO @ More about 'WHILE' loops and 'INVERT' later
-        COUNT FROM 0 AS i TO 10 DO @ More about 'COUNT' loops later
-            SHOW('==========================')
-        END
+@ A multi line function doesn't need to have arguments either
+function do_something do @ This can also be anonymous
+    item stop_: false
+    while invert stop_ do
+        count from 0 as i to 10 do
+            show('==========================')
+        end
 
-        ITEM input: GET('Stop? y/n ')
-        ITEM stop: IF input = 'y' DO TRUE ELSE DO FALSE
-    END
-END
+        item input: get('stop? y/n ')
+        item stop_: if input = 'y' do true else do false
+    end
+end
 
 do_something()
 ```
 
-- **OBJECT (User-generated variable types)**
+- **Object (custom variable types)**
 ```
-OBJECT obj DO
+object obj do
     @ All the code below is executed when a new 'obj' is created
-    @ Anything that can be done in a normal ezr script can be done in OBJECTs!
+    @ Anything that can be done in a normal ezr script can be done in objects!
 
-    ITEM obj_item: 'Hello!'
+    item obj_item: 'hello!'
 
-    FUNCTION show_obj_item DO
-        SHOW(obj_item)
-    END
+    function show_obj_item do
+        show(obj_item)
+    end
 
-    FUNCTION change_obj_item WITH new DO
-        GLOBAL ITEM obj_item: new @ More about variable definitions later
-    END
+    function change_obj_item with new do
+        global item obj_item: new
+    end
 
-    SHOW('ITEM CREATED')
-END
+    show('item created')
+end
 
-ITEM object: obj() @ Create a new 'obj' and assign it to 'object'
+item object_: obj() @ Create a new 'obj' and assign it to 'object_'
 
-@ Items in an OBJECT can be accessed with:
-SHOW(object.obj_item)
+@ Items in an object can be accessed with:
+show(object_.obj_item)
 
 @ Same with functions
-object.show_obj_item()
+object_.show_obj_item()
 
-object.change_obj_item('Obj_item has been changed!')
-object.show_obj_item()
-SHOW(object.obj_item)
+object_.change_obj_item('obj_item has been changed!')
+object_.show_obj_item()
+show(object_.obj_item)
 
-@ OBJECTs can also take in arguments, just like functions!
-OBJECT obj_2 WITH obj_item_default DO
-    ITEM obj_item: obj_item_default
+@ Objects can also take in arguments, just like functions!
+object obj_2 with obj_item_default do
+    item obj_item: obj_item_default
 
-    FUNCTION set_and_get_obj_item WITH new DO
-        GLOBAL ITEM obj_item: new
-        RETURN 'obj_item is now: ' + CONVERT(obj_item, 'STRING')
-    END
+    function set_and_get_obj_item with new do
+        global item obj_item: new
+        return 'obj_item is now: ' + convert(obj_item, 'String')
+    end
 
-    SHOW('ITEM CREATED!')
-END
+    show('item created!')
+end
 
-SHOW(obj_2('DEFAULT!').obj_item) @ OBJECTs can created like this too!
-ITEM object_2: obj_2('DEFAULT!')
-SHOW(object_2.set_and_get_obj_item('New value!'))
+show(obj_2('default!').obj_item) @ Objects can be created like this too!
+item object_2: obj_2('default!')
+show(object_2.set_and_get_obj_item('new value!'))
 
-@ A lot more can be done with OBJECTs, try it yourself!
+@ A lot more can be done with objects, try it yourself!
 ```
 
-- **LIST (Groups of items)**
+- **List (Groups of variables)**
 ```
-ITEM l: ['List', 53, 34.12, ['Nested list']]
-SHOW(l)
+item l: ['list', 53, 34.12, ['nested list']]
+show(l)
 
-@ LISTs can 'contain' any type of data, even other lists
-ITEM l: [1, 2.54, 'hello', ['nested', 'list'], SHOW]
-SHOW(l)
+@ Lists can contain any type of data, even other lists
+item l: [1, 2.54, 'hello', ['nested', 'list'], show]
+show(l)
 
-ITEM l: ['s', 'a']
-SHOW(l)
+item l: ['s', 'a']
+show(l)
 
-ITEM l: ['s', ['a', 's']]
-SHOW(l)
+item l: ['s', ['a', 's']]
+show(l)
 
-@ LISTs can be extended with any type of data
-ITEM l: [1, 2]; SHOW(l)
-ITEM l: l + 3; SHOW(l)
-@ At l + 3, we're are adding INT 3 to l
+@ Lists can be extended with any type of data
+item l: [1, 2]; show(l)
+l + 3; show(l)
+@ At 'l + 3', we're are adding number 3 to 'l'
 
-ITEM l: ['h', 'e']; SHOW(l)
-ITEM l: l + ['l', 'l', 'o']; SHOW(l)
-@ At l + ['l', 'l', 'o'], we're extending l with STRINGs 'l', 'l' and 'o'
+item l: ['h', 'e']; show(l)
+l + ['l', 'l', 'o']; show(l)
+@ At 'l + ['l', 'l', 'o']', we're extending 'l' with strings 'l', 'l' and 'o'
 
-@ LISTs can be removed from at index
-ITEM l: [1, 2, 'sa']; SHOW(l)
-ITEM l: l - 1; SHOW(l)
-@ At l - 1, we're removing the item at index 1, which is INT 2
+@ Lists can be removed from
+item l: [1, 2, 'sa']; show(l)
+l - 1; show(l)
+@ At 'l - 1', we're removing the item at index 1
 
-@ Here '<=' returns the item at index INT 1 in the LIST 
-SHOW([1, 2, 3, 4] <= 1)
+@ Here '<=' returns the item at index 1 in the list 
+show([1, 2, 3, 4] <= 1)
 
-@ For nested LISTs, you can also do this
-SHOW([1, 2, [3, 4]] <= 2 <= 0)
+@ For nested lists, you can also do this:
+show([1, 2, [3, 4]] <= 2 <= 0)
 
-@ LISTs can multiplied with INTs
-SHOW([1, 2] * 4)
+@ Lists can be multiplied with numbers
+show([1, 2] * 4)
 
-@ LISTSs can be divided with INTs
-SHOW([1, 2, 3, 4] / 2)
-```
-
-## More about variable definition
-```
-@ Variables are defined with the 'ITEM' keyword (as you should have figured out)
-ITEM i: 'Hello!'
-SHOW(i)
-
-@ The 'GLOBAL' keyword can be used to 'globalize' the variable
-ITEM test: 1
-SHOW(test)
-
-FUNCTION test_func DO
-    GLOBAL ITEM test: 2
-END
-
-test_func()
-SHOW(test)
-
-FUNCTION test_func_2 DO
-    ITEM test: 3 @ This would just create a local variable'test' with value 3
-    @ 'local variable' = variable which can only be used in the function
-END
-
-test_func_2()
-SHOW(test) @ Test will still be 2
-
-@ The 'GLOBAL' keyword doesn't really GLOBALIZE the variable; To get a bit technical,
-@ it just assigns the variable to the parent contexts' symbol table
+@ Lists can be divided with numbers
+show([1, 2, 3, 4] / 2)
 ```
 
 ## Importing other files
 ```
-@ Files can be imported with the 'INCLUDE' keyword
-@ INCLUDE 'filename.ezr' @ This is commented as it would show an error if 'filename.ezr' doesn't exist
+@ Files can be imported with the 'include' keyword
+include 'time.py' @ This is a builtin ezr-python library
+@ Normal ezr files can also be imported
 
-@ Imported files are treated like OBJECTs
-@ filename.func() @ Commented because 'filename.ezr' has to exist
-@ SHOW(filename.var)
+@ Imported files are treated like objects
+show(time.epoch.readableTime())
+show(time.localTime(time.time()).readableTime())
 
-@ Files can also be given a 'nickname' when importing
-@ INCLUDE 'filename.ezr' AS fn
-@ fn.func(); SHOW(fn.var)
+@ Files can also be given a nickname when importing
+include 'time.py' as fn
+show(fn.epoch.readableTime())
+show(fn.localTime(fn.time()).readableTime())
 
 @ Files in different folders can also be imported
-@ INCLUDE 'path/to/filename.ezr'
-@ filename.func(); SHOW(filename.var)
+include 'Libraries/time.py'
+show(time.epoch.readableTime())
+show(time.localTime(time.time()).readableTime())
 ```
 
 ## Comparison
 ```
-@ Numbers (INTs and FLOATS) can be compared with '=', '!', '<', '>', '<=', '>=', 'AND' and 'OR'
-SHOW(5 = 5) @ Is 5 equal to 5?
-SHOW(5 ! 7) @ Is 5 NOT equal to 7?
-SHOW(5 < 7) @ Is 5 less than 7?
-SHOW(7 > 5) @ Is 7 greater than 5?
-SHOW(5 <= 5) @ Is 5 less than OR EQUAL TO 5?
-SHOW(5 >= 5) @ Is 5 greater than OR EQUAL TO 5?
-SHOW(5 > 5 AND 5 >= 5) @ (Is 5 greater than 5) equal to TRUE AND (is 5 greater than or equal to 5) equal to TRUE?
-SHOW(5 > 5 OR 5 >= 5) @ (Is 5 greater than 5) equal to TRUE OR (is 5 greater than or equal to 5) equal to TRUE?
-SHOW(TRUE AND TRUE) @ Will be true
-SHOW(TRUE AND FALSE) @ Will be false
-SHOW(TRUE OR TRUE) @ Will be true
-SHOW(TRUE OR FALSE) @ Will be true
-@ NOTE: If a statement is correct it will return 'TRUE' else it will return 'FALSE'
+@ Numbers can be compared with '=', '!', '<', '>', '<=', '>=', 'and' and 'or'
+@ Most other types are limited to '=', '!', 'and' and 'or'
 
-@ STRING comparison is limited to '=', '!',
-@ 'AND' (which is true if both strings have a length of at least 1) and
-@ 'OR' (which is true if either of the strings have a length of at least 1)
+@ 'invert' will invert the outcome of an expression and is only supported by numbers and booleans
+show(invert true) @ Will be false
+show(invert false) @ Will be true
+show(invert 1) @ Will be 0
+show(invert 0) @ Will be 1
 
-@ LIST comparison is just as limited as STRING comparison
-@ FUNCTIONs cannot be compared
-
-@ INVERT will invert the outcome of a statement
-SHOW(INVERT TRUE) @ Will be FALSE
-SHOW(INVERT FALSE) @ Will be TRUE
-
-@ The IN expression can be used to check if an ITEM contains another ITEM
-SHOW('1' IN '1234567890')
-SHOW('element' IN [1, 2, 'element'])
-SHOW(1 IN [1, 2])
-
-@ Some other variations of the IN expression
-@ BOOL IN [INT, FLOAT, BOOL, NOTHING] -> TRUE
-@ NOTHING IN [INT, FLOAT, BOOL, NOTHING] -> TRUE
+@ The 'in' expression can be used to check if an item contains another item
+@ It is supported by most types
+show('1' in '1234567890')
+show('element' in [1, 2, 'element'])
+show(1 in [1, 2])
 ```
 
-## IF statements
+## If statements
 ```
-ITEM in: GET('Enter y/n ')
+item input: get('enter y/n ')
 
-@ Here, the IF statement checks if 'in' is 'y' and returns INT 1 if it is
-ITEM out: IF in = 'y' DO 1
-SHOW(out)
+@ Here, the 'if' statement checks if 'input' is equal to 'y' and returns 1 if it is
+item out: if input = 'y' do 1
+show(out)
 
-@ Here, the ELSE IF statement check if 'in' is 'n' and returns INT 2 if it is
-ITEM out: IF in = 'y' DO 1 ELSE IF in = 'n' DO 2
-SHOW(out)
+@ Here, the 'else if' statement checks if 'input' is equal to 'n' and returns 2 if it is
+item out: if input = 'y' do 1 else if input = 'n' do 2
+show(out)
 
-@ Here, if 'in' neither 'y' or 'n', it executes the last ELSE, which returns 3
-ITEM out: IF in = 'y' DO 1 ELSE IF in = 'n' DO 2 ELSE DO 3
-SHOW(out)
+@ Here, if 'input' is neither 'y' or 'n', it executes the last 'else' statement, which returns 3
+item out: if input = 'y' do 1 else if input = 'n' do 2 else do 3
+show(out)
 
 @ Some other examples
-SHOW(IF 1 / 2 = 0.5 DO '1 / 2 is 0.5' ELSE DO '1 / 2 is NOT 0.5')
-SHOW(IF 1 * 2 = 0.5 DO '1 * 2 is 0.5' ELSE DO '1 * 2 is NOT 0.5')
-SHOW(IF 1 * 2 = 0.5 DO '1 * 2 is 0.5' ELSE IF 1 * 2 = 2 DO '1 * 2 is 2' ELSE DO '1 * 2 is NOT 0.5')
-SHOW(IF 1 * 2 = 0.5 DO '1 * 2 is 0.5' ELSE IF 1 * 2 = 2 DO '1 * 2 is 2') @ Same thing as above, just    without ELSE
+show(if 1 / 2 = 0.5 do '1 / 2 is 0.5' else do '1 / 2 is not 0.5')
+show(if 1 * 2 = 0.5 do '1 * 2 is 0.5' else do '1 * 2 is not 0.5')
+show(if 1 * 2 = 0.5 do '1 * 2 is 0.5' else if 1 * 2 = 2 do '1 * 2 is 2' else do '1 * 2 is not 0.5')
+show(if 1 * 2 = 0.5 do '1 * 2 is 0.5' else if 1 * 2 = 2 do '1 * 2 is 2') @ Same thing as above, just the without else
 
-SHOW(IF [1, 2] = [1, 2] DO 'Both lists are equal' ELSE DO 'Both lists are NOT equal')
-SHOW(IF [1, 2] = [1, 6] DO 'Both lists are equal' ELSE DO 'Both lists are NOT equal')
-SHOW(IF [1, 2] = [1, 6] DO 'Both lists are equal' ELSE IF 3 * 3 = 9 DO '3 * 3 = 9' ELSE DO 'Both lists  are NOT equal')
+show(if [1, 2] = [1, 2] do 'both lists are equal' else do 'both lists are not equal')
+show(if [1, 2] = [1, 6] do 'both lists are equal' else do 'both lists are not equal')
+show(if [1, 2] = [1, 6] do 'both lists are equal' else if 3 * 3 = 9 do '3 * 3 = 9' else do 'both lists  are not equal')
 
-SHOW('\n\n') @ Ignore this, it just prints two lines
+show('\n\n')
 
-@ The below code is commented out as it will show an error as ezr can't properly compare nested list
-@ SHOW(IF [1, 2, [3, 4]] = [1, 2, [3, 4]] DO 'Both lists are equal' ELSE DO 'Both lists are NOT equal')
+show(if [1, 2, [3, 4]] = [1, 2, [3, 4]] do 'both lists are equal' else do 'both lists are not equal')
 
-@ NOTE: You can have an unlimited number of 'ELSE IF' statements
+@ NOTE: You can have an unlimited number of 'else if' statements
 
-@ Multi-line IF statements are the same as single-line statements, but they don't return any values
-@ The below code is just the single-line-IF code 'ported' to multi-line IF statements
+@ Multi-line if statements are the same as single-line statements, but they don't return any values
 
-ITEM in: GET('Enter y/n ')
+item input: get('enter y/n ')
 
-@ Here, the IF statement checks if 'in' is 'y'
-IF in = 'y' DO
-    ITEM out: 1
-    SHOW('ITEM out is 1!')
-    SHOW(out)
+@ Here, the 'if' statement checks if 'input' is equal to 'y'
+if input = 'y' do
+    item out: 1
+    show('item out is 1!')
+    show(out)
 
-    @ Note the 'END' keyword
-END
+    @ Note the 'end' keyword
+end
 
-@ Here, the ELSE IF statement check if 'in' is 'n'
-IF in = 'y' DO
-    ITEM out: 1
-    SHOW('ITEM out is 1!')
-    SHOW(out)
-ELSE IF in = 'n' DO
-    ITEM out: 2
-    SHOW('ITEM out is 2!')
-    SHOW(out)
+@ Here, the 'else if' statement checks if 'input' is equal to 'n'
+if input = 'y' do
+    item out: 1
+    show('item out is 1!')
+    show(out)
+else if input = 'n' do
+    item out: 2
+    show('item out is 2!')
+    show(out)
+end
 
-    @ Note the 'END' keyword
-END
-
-@ Here, if 'in' neither 'y' or 'n', it executes the last ELSE
-IF in = 'y' DO
-    ITEM out: 1
-    SHOW('ITEM out is 1!')
-    SHOW(out)
-ELSE IF in = 'n' DO
-    ITEM out: 2
-    SHOW('ITEM out is 2!')
-    SHOW(out)
-ELSE DO
-    ITEM out: 3
-    SHOW('ITEM out is 3!')
-    SHOW(out)
-
-    @ Note the 'END' keyword
-END
+@ Here, if 'input' is neither 'y' or 'n', it executes the last 'else' statement
+if input = 'y' do
+    item out: 1
+    show('item out is 1!')
+    show(out)
+else if input = 'n' do
+    item out: 2
+    show('item out is 2!')
+    show(out)
+else do
+    item out: 3
+    show('item out is 3!')
+    show(out)
+end
 
 @ Try comparing other variable types too!
-
-@ NOTE: You can still have an unlimited number of 'ELSE IF' statements
 ```
 
-## COUNT loops
+## Count loops
 ```
-ITEM start: GET_INT('Enter loop start: ')
-ITEM length: GET_INT('Enter loop length: ') @ 'GET_INT' is another built-in function
+item start: get_int('enter loop start: ')
+item length: get_int('enter loop length: ') @ 'get_int' is another built-in function
 
 @ NOTE: ezr ignores all spaces and tab-spaces
 
-ITEM l: COUNT FROM start AS i TO length DO i
-@ Here, ezr starts COUNTing FROM 'start' TO ('length' - 1) and sets the loop variable AS i
-@ The loop then returns a list of items, the items being the output of the code after 'DO' each iteration
-@ The loop also increments i by 1 each iteration
+item l: count from start as i to length do i
+@ Here, ezr starts counting from 'start' to 'length' - 1 and sets the loop variable to 'i'
+@ The loop then returns a list of items, the items being the output of the code after the 'do' keyword each iteration
+@ The loop also increments 'i' by 1 each iteration
 
-SHOW(l)
+show(l)
 
-ITEM step: GET_INT('Enter loop increment: ')
-ITEM l: COUNT FROM start AS i TO length STEP step DO i
-@ Here, it does the same thing as above, but sets the loop increment as 'step'
+item step_: get_int('enter loop increment: ')
+item l: count from start as i to length step step_ do i
+@ Here, it does the same as above, but sets the loop increment as 'step_'
 
-SHOW(l)
+show(l)
 
-@ Multi-line COUNT loops are the same, but they don't return anything
+@ Multi-line count loops are the same, but they don't return anything
 
-ITEM l: []
+item l: []
 @ The below code does the same thing as the first example, but also prints the list and loop variable each iteration
-COUNT FROM start AS i TO length DO
-    ITEM l: l + i
-    SHOW(l)
-    SHOW('i = ' + CONVERT(i, 'STRING'))
+count from start as i to length do
+    l + i
+    show(l)
+    show('i = ' + convert(i, 'String'))
 
-    @ Note the 'END' keyword
-END
+    @ Note the 'end' keyword
+end
 
-SHOW(l)
+show(l)
 
-ITEM l: []
+item l: []
 @ The below code does the same thing as the second example, but also prints the list and loop variable each iteration
-COUNT FROM start AS i TO length STEP step DO
-    ITEM l: l + i
-    SHOW(l)
-    SHOW('i = ' + CONVERT(i, 'STRING'))
-END
+count from start as i to length step step_ do
+    l + i
+    show(l)
+    show('i = ' + convert(i, 'String'))
+end
 
-SHOW(l)
+show(l)
 
-ITEM l: []
-@ The below code uses the 'SKIP' keyword to skip an iteration if 'i' = 3 and uses the 'STOP' keyword to stop/break the loop if 'i' = 7
-COUNT FROM start AS i TO length DO
-    IF i = 3 DO
-        SKIP
-    ELSE IF i = 7 DO
-        STOP
-    END
+item l: []
+@ The below code uses the 'skip' keyword to skip an iteration if 'i' = 3 and uses the 'stop' keyword to stop/break the loop if 'i' = 7
+count from start as i to length do
+    if i = 3 do
+        skip
+    else if i = 7 do
+        stop
+    end
 
-    ITEM l: l + i
-    SHOW(l)
-    SHOW('i = ' + CONVERT(i, 'STRING'))
-END
+    l + i
+    show(l)
+    show('i = ' + convert(i, 'String'))
+end
 
-SHOW(l)
+show(l)
 ```
 
-## WHILE loops
+## While loops
 ```
-@ This code will 'port' the COUNT loop examples for WHILE loops
+item start: 0
+item length: 9
 
-ITEM start: 0
-ITEM length: 9
+item i: start
+item l: while i < length do item i: i + 1
+@ Here, ezr checks if 'i' is less than 'length' each iteration
+@ In the code after the 'do' keyword we're adding 1 to 'i', so each iteration 'i' will be 'i' + 1, -
+@ so in the last iteration, 'i' = 9 and the loop stops and returns a list of items, -
+@ the items being the output of the code after the 'do' keyword each iteration
 
-ITEM i: start
-ITEM l: WHILE i < length DO ITEM i: i + 1
-@ Here, ezr checks if 'i' is less that 'length' (0 is less than 9, so that is true) each iteration
-@ In the code after 'DO' we're adding one to 'i', so each iteration 'i' will be 'i' + 1
-@ So in the last loop, 'i' = 9 and 9 !< 9 so it stops and returns a list of items,
-@ the items being the output of the code after 'DO' each iteration
+show(l)
+show(i)
 
-SHOW(l)
-SHOW(i)
+@ Multi-line while loops are the same, but they don't return anything
 
-@ NOTE: There is no 'STEP' variable for the WHILE loop; Just set the increment to the step (eg: 'ITEM i: i + 2' is the same as setting STEPto 2)
+item i: start
+item l: []
 
-@ Multi-line WHILE loops are the same, but they don't return anything
+while i < length do
+    l + (item i: i + 1)
+    show(l)
+    show('i = ' + convert(i, 'String'))
 
-ITEM i: start
-ITEM l: []
+    @ Note the 'end' keyword
+end
 
-WHILE i < length DO
-    ITEM l: l + (ITEM i: i + 1) @ Yes, this is legal; You can use it for anything, not just WHILE loops
-    SHOW(l)
-    SHOW('i = ' + CONVERT(i, 'STRING'))
+item i: 0
+item l: []
+while i < 10 do
+    item i: i + 1
 
-    @ Note the 'END' keyword
-END
+    if i = 3 do
+        skip
+    else if i = 6 do
+        stop
+    end
 
-ITEM i: 0
-ITEM l: []
-WHILE i < 10 DO
-    IF i = 3 DO
-        ITEM i: i + 1 @ Don't forget to do this!
-        SKIP
-    ELSE IF i = 6 DO
-        STOP
-    END
+    show(l)
+    l + i
+end
 
-    SHOW(l)
-    ITEM l: l + (ITEM i: i + 1)
-END
-
-SHOW(l)
+show(l)
 ```
 
-## TRY statements
+## Try statements
 ```
-@ The TRY statement is used for error handling
-TRY DO
-    @ This code SHOULD show an error, but because it is in a TRY statement, it won't
-    CONVERT('s', 'INT')
-END
+@ The 'try' statement is used for error handling
+try do
+    @ This code should show an error, but because it is in a 'try' statement, it won't
+    convert('s', 'int')
 
-@ Single line version
-ITEM a: TRY DO CONVERT('s', 'INT')
-SHOW(a) @ Prints 'NOTHING' as a = NOTHING
+    @ Note the 'end' keyword
+end
 
-TRY DO
-    CONVERT('s', 'INT')
-ERROR DO
+@ Same as above
+item a: try do convert('s', 'int')
+show(a)
+
+try do
+    convert('s', 'int')
+error do
     @ This code will execute if an error occurred in the above code
-    SHOW('An error occurred!')
+    show('an error occurred!')
+end
 
-    @ Note the 'END' keyword
-END
+@ Same as above
+item a: try do convert('s', 'int') error do 'an error occurred!'
+show(a) @ a = 'an error occurred'
 
-@ Single line version
-ITEM a: TRY DO CONVERT('s', 'INT') ERROR DO 'An error occurred!'
-SHOW(a) @ a = 'An error occurred'
+try do
+    convert('s', 'Int')
+error 'INCORRECT-TYPE' do
+    @ This code will execute only if the 'INCORRECT-TYPE' error occurs in the above code
+    show('an incorrect-type error occurred!')
+error do
+    show('an unknown error occurred.')
+end
 
-TRY DO
-    CONVERT('s', 'INT')
-ERROR 'INCORRECT-TYPE' DO
-    @ This code will execute only if the 'RUNTIME' error occurs in the above code
-    SHOW('An INCORRECT-TYPE error occurred!')
-ERROR DO
-    SHOW('An unknown error occurred.')
-END
+@ Same as above
+item a: try do convert('s', 'Int') error 'INCORRECT-TYPE' do 'an incorrect-type error occurred!' error do 'an unknown error occurred.'
+show(a) @ a = 'an incorrect-type error occurred!'
 
-@ Single line version
-ITEM a: TRY DO CONVERT('s', 'INT') ERROR 'INCORRECT-TYPE' DO 'An INCORRECT-TYPE error occurred!' ERROR DO 'An unknown error occurred.'
-SHOW(a) @ a = 'An INCORRECT-TYPE error occurred'
-
-TRY DO
+try do
     1/0
-ERROR AS i DO
-    @ Here, i is given a string value which signifies the error type-
-    @ in this case, 'MATH'
-    SHOW(i)
-END
+error as i do
+    @ Here, 'i' is given a string value which signifies the error type, in this case, 'MATH'
+    show(i)
+end
 
-@ Single line version
-TRY DO 1/0 ERROR AS i DO SHOW(i)
+@ Same as above
+try do 1/0 error as i do show(i)
 
-TRY DO
+try do
     1/0
-ERROR 'MATH' AS i DO
+error 'MATH' as i do
     @ This is the same as above, but only triggers if the 'MATH' error occurs
-    SHOW('ERROR: ' + i)
-END
+    show('error: ' + i)
+end
 
-@ Single line version
-TRY DO 1/0 ERROR 'MATH' AS i DO SHOW('ERROR: ' + i)
+@ Same as above
+try do 1/0 error 'math' as i do show('error: ' + i)
 
 @ Other errors:
-@     'RUNTIME' @ For unknown errors
-@     'CUSTOM' @ For errors raised with the SHOW_ERROR function
-@     'ILLEGAL-OPERATION' @ For illegal operation errors
-@     'UNDEFINED-VAR' @ For undefined variable errors
-@     'MATH' @ For any math errors (including division/modulo by zero errors)
-@     'INDEX-OUT-OF-RANGE' @ For index out of range errors
-@     'TOO-MANY-FUNCTION-ARGS' @ For if a function was given too many args
-@     'TOO-FEW-FUNCTION-ARGS' @ For if a function was given too few args
-@     'INCORRECT-TYPE' @ For incorrect type errors
-@     'FILE-READ' @ For file read errors
-@     'FILE-WRITE' @ For file write errors
-@     'RUN-FILE' @ For errors while running a script
+@    RUNTIME              - For unknown errors
+@    CUSTOM               - For errors raised with the 'show_error' function
+@    DICTIONARY-KEY       - For dictionary key errors
+@    ILLEGAL-OPERATION    - For illegal operation errors
+@    UNDEFINED-VAR        - For undefined variable errors
+@    INDEX-OUT-OF-RANGE   - For index out of range errors
+@    TOO-MANY-ARGS        - For if a function/object was given too many args
+@    TOO-FEW-ARGS         - For if a function/object was given too few args
+@    INCORRECT-TYPE       - For incorrect type errors
+@    MATH                 - For any math related errors
+@    IO                   - For any IO related errors
 ```
 
 ## Built-ins
 ### Main variables
-**NOT_A_NUMBER and INFINITY have been moved into the built-in [*MATH library*](https://github.com/Uralstech/ezrlang/wiki/MATH-Library)**
 ```
-@ NOTHING
-@ A representation of 'nothing'
-SHOW(NOTHING)
+@ nothing
+@ A representation of nothing
+show(nothing)
 
-@ FALSE
-@ A representation of 'false'
-SHOW(FALSE)
+@ false
+@ A representation of false
+show(false)
 
-@ TRUE
-@ A representation of 'true'
-SHOW(TRUE)
+@ true
+@ A representation of true
+show(true)
 
-@ EZR_VERSION
-@ Version of ezr running the code (as a STRING)
-SHOW(EZR_VERSION)
+@ ezr_version
+@ Version of ezr running the code
+show(ezr_version)
 ```
 
 ### Main functions
 ```
-@ SHOW(out)
-@     - out: Any type
+@ show(out)
+@     - out: any type
 @     - Displays 'out' to the console 
-@     - Variations: SHOW_ERROR (raises RUNTIME error (TRY statement tag 'CUSTOM') with message 'out')
-SHOW('Hello, World!')
-SHOW(1.45)
-SHOW(SHOW)
-SHOW([1.4, 1, SHOW, 'Hello!'])
-@ SHOW_ERROR('This is a custom error!') @ This is commented as it would stop the below code from executing
+@     - Variations: show_error (Raises runtime error ('try' statement tag 'CUSTOM') with message 'out')
+show('hello, world!')
+show(1.45)
+show(show)
+show([1.4, 1, show, 'hello!'])
+@ show_error('This is a custom error!') - This is commented as it would stop the below code from executing
 
-@ GET(out)
-@     - out: Any type
+@ get(out)
+@     - out: any type
 @     - Displays 'out' to the console and waits for users' input
-@     - Variations: GET_INT (returns INT value), GET_FLOAT (returns FLOAT value)
-SHOW(GET('Enter text: '))
-SHOW(GET_INT('Enter a number: '))
-SHOW(GET_FLOAT('Enter a float number: '))
+@     - Variations: get_int (returns 'integer' number value), get_float (returns 'float' number value)
+show(get('enter text: '))
+show(get_int('enter a number: '))
+show(get_float('enter a float number: '))
 
-GET('Press enter to clear the screen: ') @ Ignore this
+get('press enter to clear the screen: ') @ Ignore this
 
-@ CLEAR_SCREEN()
-@     - Clears console screen
-CLEAR_SCREEN()
+@ clear()
+@     - Clears the console screen
+clear()
 
-@ TYPE_OF(value)
-@     - value: Any type
-@     - Returns a STRING, which signifies the variable type of 'value'
-SHOW(TYPE_OF('s'))
-SHOW(TYPE_OF(1))
-SHOW(TYPE_OF(1.54))
-SHOW(TYPE_OF(SHOW))
-SHOW(TYPE_OF([1, 2]))
-SHOW(TYPE_OF(TRUE))
-SHOW(TYPE_OF(NOTHING))
+@ type_of(value)
+@     - value: any type
+@     - Returns a string, which signifies the variable type of 'value'
+show(type_of('s'))
+show(type_of(1))
+show(type_of(nothing))
 
-@ CONVERT(value, type)
-@     - value: Any type
-@     - type: STRING
+@ convert(value, type)
+@     - value: any type
+@     - type: string
 @     - Converts 'value' to type signified by 'type' and returns the new value
-SHOW(CONVERT('1', 'INT'))
-SHOW(CONVERT(2.432, 'STRING'))
-SHOW(CONVERT([1, 2, 3], 'STRING'))
-SHOW(CONVERT(243, 'BOOLEAN'))
-SHOW(CONVERT(SHOW, 'STRING'))
+show(convert('1', 'Int'))
+show(convert(2.432, 'String'))
+show(convert([1, 2, 3], 'String'))
+show(convert(243, 'Bool'))
+show(convert(show, 'String'))
 
-@ EXTEND(list, value)
-@     - list: LIST
-@     - value: Any type
-@     - Extends 'list' with 'value'
-ITEM l: [1,2]
-EXTEND(l, 6)
-SHOW(l)
-EXTEND(l, [3,4])
-SHOW(l)
-
-@ REMOVE(list, index)
-@     - list: LIST
-@     - index: INT
-@     - Removes item from 'list' at 'index'
-ITEM l: [1,2,6]
-REMOVE(l, 2)
-SHOW(l)
-
-@ INSERT(list, index, value)
-@     - list: LIST
-@     - index: INT
-@     - value: Any type
+@ insert(list, index, value)
+@     - list: list
+@     - index: number
+@     - value: any type
 @     - Inserts 'value' to 'list' at 'index'
-ITEM l: [1,2]
-INSERT(l, 1, 1.5)
-SHOW(l)
-INSERT(l, 1, [3,4])
-SHOW(l)
+item l: [1,2]
+insert(l, 1, 1.5)
+show(l)
+insert(l, 1, [3,4])
+show(l)
 
-@ LEN(value)
-@     - value: LIST or STRING
-@     - Returns an INT, which is the length of 'value'
-SHOW(LEN([1,2]))
-SHOW(LEN('Hello!'))
+@ length_of(value)
+@     - value: list or string
+@     - Returns an 'integer' number, which is the length of 'value'
+show(length_of([1,2]))
+show(length_of('hello!'))
 
-@ SPLIT(value, separator)
-@     - value: STRING
-@     - separator: STRING
-@     - Splits 'value' by 'separator' and returns the LIST
-SHOW(SPLIT('a a a', ' '))
+@ split(value, separator)
+@     - value: string
+@     - separator: string
+@     - Splits 'value' by 'separator' and returns the list
+show(split('a a a', ' '))
 
-@ JOIN(list, separator)
-@     - list: LIST
-@     - separator: STRING
-@     - Joins all values in 'list' with separator 'separator' and returns the STRING
-SHOW(JOIN(['a', 'a', 'a'], ' '))
+@ join(list, separator)
+@     - list: list
+@     - separator: string
+@     - Joins all values in 'list' with separator 'separator' and returns the string
+show(join(['a', 'a', 'a'], ' '))
 
-@ REPLACE(value, arg_a, arg_b)
-@     - value: STRING|LIST
-@     - arg_a: STRING|INT
-@     - arg_b: STRING|Any type
-@     - STRING REPLACE: Replaces all instances of 'arg_a' with 'arg_b' in 'value' and returns the STRING
-@     - LIST REPLACE: Replaces item at index 'arg_a' in list 'value' with new item 'arg_b' and returns the new LIST
-SHOW(REPLACE('hello hello', 'ell', 'ipp')) @ STRING replace
-SHOW(REPLACE([1, 'Hello!', 3, 4, 5], 1, 2)) @ LIST replace
-SHOW(REPLACE([1, 2, 3, 4, 5], 1, 'Hello!')) @ LIST replace
+@ replace(value, arg_a, arg_b)
+@     - value: string | list
+@     - arg_a: string | any type
+@     - arg_b: string | any type
+@     - Replaces all instances of 'arg_a' with 'arg_b' in 'value' and returns the string/list
+show(replace('hello hello', 'ell', 'ipp'))
+show(replace([1, 'hello!', 3, 4, 5], 1, 2))
+show(replace([1, 2, 3, 4, 5], 1, 'hello!'))
 
-@ RUN(filepath)
-@     - filepath: STRING
+@ run(filepath)
+@     - filepath: string
 @     - Runs file at 'filepath'
-@ RUN('path/to/source/file') @ Replace with actual filepath
+@ run('path/to/source/file') - Replace with actual filepath
 ```
-
-**Math -> Moved into the built-in [*MATH library*](https://github.com/Uralstech/ezrlang/wiki/MATH-Library)**
-
-**IO -> Moved into the built-in [*IO library*](https://github.com/Uralstech/ezrlang/wiki/IO-Library) (RUN() is in the *Main functions* section)**
-
-**Time -> Moved into the built-in [*TIME library*](https://github.com/Uralstech/ezrlang/wiki/TIME-Library)**
