@@ -134,7 +134,7 @@ function multi_line_add with a, b do
     if ans = 'y' do
         show('exiting program...')
         return out
-        @ 'return' exits the function and returns the item 'out'
+        @ 'return' exits the function and returns the variable 'out'
     else if ans = 'n' do
         item correct_answer: get('please enter the correct answer: ')
         show('noted. exiting program...')
@@ -204,7 +204,7 @@ end
 
 item object_: obj() @ Create a new 'obj' and assign it to 'object_'
 
-@ Items in an object can be accessed with:
+@ Variables in an object can be accessed with:
 show(object_.obj_item)
 
 @ Same with functions
@@ -260,9 +260,9 @@ l + ['l', 'l', 'o']; show(l)
 @ Lists can be removed from
 item l: [1, 2, 'sa']; show(l)
 l - 1; show(l)
-@ At 'l - 1', we're removing the item at index 1
+@ At 'l - 1', we're removing the variable at index 1
 
-@ Here '<=' returns the item at index 1 in the list 
+@ Here '<=' returns the variable at index 1 in the list 
 show([1, 2, 3, 4] <= 1)
 
 @ For nested lists, you can also do this:
@@ -273,6 +273,60 @@ show([1, 2] * 4)
 
 @ Lists can be divided with numbers
 show([1, 2, 3, 4] / 2)
+```
+
+- **Array (Unchangable list)**
+```
+item l: ('array', 53, 34.12, ('nested array'))
+show(l)
+
+@ Arrays are just like lists, except they can't be changed after creation
+item l: (1, 2.54, 'hello', ('nested', 'array'), show)
+show(l)
+
+@ Here '<=' returns the variable at index 1 in the array 
+show((1, 2, 3, 4) <= 1)
+
+@ For nested arrays, you can also do this:
+show((1, 2, (3, 4)) <= 2 <= 0)
+
+@ Arrays can be multiplied with numbers
+show((1, 2) * 4)
+
+@ Arrays can be divided with numbers
+show((1, 2, 3, 4) / 2)
+```
+
+- **Dictionary (List but the indices are other variables, known as 'keys')**
+```
+item l: {'list':53, 34.12:['nested list']}
+show(l)
+
+@ Dictionaries can also contain any type of data, but the 'key' values must be hashable
+item l: {1:2.54, 'hello':['nested', 'list'], show:5}
+show(l)
+
+@ Dictionaries can be extended with other dictionaries
+l + {6:4}; show(l)
+@ At 'l + {6:4}' we're extending 'l' with '{6:4}'
+
+@ But if a 'key' value repeats, the old pair is overridden by the new pair
+l + {1:9}; show(l)
+@ At 'l + ['l', 'l', 'o']', we're extending 'l' with '{1:9}', but as the 'key' 1 already exists, -
+@ ezr overrides '1:2.54' with '1:9'
+
+@ Dictionaries can be removed from
+l - show; show(l)
+@ At 'l - show', we're removing the pair 'show:5' from 'l'
+
+@ Here '<=' returns the variable of 'key' 'hello' in the dictionary
+show(l <= 'hello')
+
+@ For variables which are arrays, lists or other dictionaries, you can also do this:
+show(l <= 'hello' <= 1)
+
+@ Dictionaries can be divided with numbers
+show(l / 1.5)
 ```
 
 ## Importing other files
@@ -307,7 +361,7 @@ show(invert false) @ Will be true
 show(invert 1) @ Will be 0
 show(invert 0) @ Will be 1
 
-@ The 'in' expression can be used to check if an item contains another item
+@ The 'in' expression can be used to check if a variable contains another variable
 @ It is supported by most types
 show('1' in '1234567890')
 show('element' in [1, 2, 'element'])
@@ -397,7 +451,7 @@ item length: get_int('enter loop length: ') @ 'get_int' is another built-in func
 
 item l: count from start as i to length do i
 @ Here, ezr starts counting from 'start' to 'length' - 1 and sets the loop variable to 'i'
-@ The loop then returns a list of items, the items being the output of the code after the 'do' keyword each iteration
+@ The loop then returns an array of variables, the variables being the output of the code after the 'do' keyword each iteration
 @ The loop also increments 'i' by 1 each iteration
 
 show(l)
@@ -458,8 +512,8 @@ item i: start
 item l: while i < length do item i: i + 1
 @ Here, ezr checks if 'i' is less than 'length' each iteration
 @ In the code after the 'do' keyword we're adding 1 to 'i', so each iteration 'i' will be 'i' + 1, -
-@ so in the last iteration, 'i' = 9 and the loop stops and returns a list of items, -
-@ the items being the output of the code after the 'do' keyword each iteration
+@ so in the last iteration, 'i' = 9 and the loop stops and returns an array of variables, -
+@ the variables being the output of the code after the 'do' keyword each iteration
 
 show(l)
 show(i)
@@ -613,6 +667,14 @@ get('press enter to clear the screen: ') @ Ignore this
 @     - Clears the console screen
 clear()
 
+@ hash(value)
+@     - value: any type
+@     - Returns the hash of 'value' as an 'integer' number
+show(hash(12))
+show(hash(true))
+show(hash([1,2,3]))
+show(hash('Hello!'))
+
 @ type_of(value)
 @     - value: any type
 @     - Returns a string, which signifies the variable type of 'value'
@@ -642,7 +704,7 @@ insert(l, 1, [3,4])
 show(l)
 
 @ length_of(value)
-@     - value: list or string
+@     - value: list, array, dictionary or string
 @     - Returns an 'integer' number, which is the length of 'value'
 show(length_of([1,2]))
 show(length_of('hello!'))
@@ -654,7 +716,7 @@ show(length_of('hello!'))
 show(split('a a a', ' '))
 
 @ join(list, separator)
-@     - list: list
+@     - list: list or array
 @     - separator: string
 @     - Joins all values in 'list' with separator 'separator' and returns the string
 show(join(['a', 'a', 'a'], ' '))
