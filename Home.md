@@ -1,5 +1,4 @@
 # **ezr Wiki (for v2m0)**
-**NOTE: This page hasn't been completed**
 
 ## Running code
 - **From the command-line**
